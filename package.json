@@ -1,5 +1,5 @@
 {
   "dependencies": {
-    "botstrap": "^0.20.1"
+    "bootstrap": "^5.3.8"
   }
 }
