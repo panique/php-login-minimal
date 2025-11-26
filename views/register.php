@@ -3,36 +3,47 @@
 if (isset($registration)) {
     if ($registration->errors) {
         foreach ($registration->errors as $error) {
-            echo $error;
+            echo '<div class="alert alert-danger" role="alert">' . htmlspecialchars($error) . '</div>';
         }
     }
     if ($registration->messages) {
         foreach ($registration->messages as $message) {
-            echo $message;
+            echo '<div class="alert alert-success" role="alert">' . htmlspecialchars($message) . '</div>';
         }
     }
 }
 ?>
 
 <!-- register form -->
-<form method="post" action="register.php" name="registerform">
+<form method="post" action="register.php" name="registerform" class="d-flex flex-column gap-3">
 
     <!-- the user name input field uses a HTML5 pattern check -->
-    <label for="login_input_username">Username (only letters and numbers, 2 to 64 characters)</label>
-    <input id="login_input_username" class="login_input" type="text" pattern="[a-zA-Z0-9]{2,64}" name="user_name" required />
+    <div class="mb-3">
+        <label for="login_input_username" class="form-label">Username (only letters and numbers, 2 to 64 characters)</label>
+        <input id="login_input_username" class="form-control" type="text" pattern="[a-zA-Z0-9]{2,64}" name="user_name" required />
+    </div>
 
     <!-- the email input field uses a HTML5 email type check -->
-    <label for="login_input_email">User's email</label>
-    <input id="login_input_email" class="login_input" type="email" name="user_email" required />
+    <div class="mb-3">
+        <label for="login_input_email" class="form-label">User's email</label>
+        <input id="login_input_email" class="form-control" type="email" name="user_email" required />
+    </div>
 
-    <label for="login_input_password_new">Password (min. 6 characters)</label>
-    <input id="login_input_password_new" class="login_input" type="password" name="user_password_new" pattern=".{6,}" required autocomplete="off" />
+    <div class="mb-3">
+        <label for="login_input_password_new" class="form-label">Password (min. 6 characters)</label>
+        <input id="login_input_password_new" class="form-control" type="password" name="user_password_new" pattern=".{6,}" required autocomplete="off" />
+    </div>
 
-    <label for="login_input_password_repeat">Repeat password</label>
-    <input id="login_input_password_repeat" class="login_input" type="password" name="user_password_repeat" pattern=".{6,}" required autocomplete="off" />
-    <input type="submit"  name="register" value="Register" />
+    <div class="mb-3">
+        <label for="login_input_password_repeat" class="form-label">Repeat password</label>
+        <input id="login_input_password_repeat" class="form-control" type="password" name="user_password_repeat" pattern=".{6,}" required autocomplete="off" />
+    </div>
+
+    <button type="submit" name="register" class="btn btn-primary w-100">Register</button>
 
 </form>
 
 <!-- backlink -->
-<a href="index.php">Back to Login Page</a>
+<div class="text-center mt-3">
+    <a href="index.php" class="text-decoration-none">Back to Login Page</a>
+</div>

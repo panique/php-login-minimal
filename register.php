@@ -29,5 +29,11 @@ require_once("classes/Registration.php");
 // so this single line handles the entire registration process.
 $registration = new Registration();
 
+// include header with Bootstrap
+include("views/header.php");
+
 // show the register view (with the registration form, and messages/errors)
 include("views/register.php");
+
+// include footer
+include("views/footer.php");
